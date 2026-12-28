@@ -9,7 +9,8 @@ An intelligent AI email assistant built using n8n and MCP (Model Context Protoco
 - Automated email workflows
 
 ## Workflow Preview
-workflow.png
+
+![AI Email Assistant Workflow](./workflow.png)
 
 ## Tools Used
 - n8n
