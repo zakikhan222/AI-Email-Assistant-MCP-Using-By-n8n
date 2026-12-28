@@ -1,2 +1,21 @@
-# AI-Email-Assistant-MCP-Using-By-n8n
-An intelligent AI-powered email assistant built with n8n and MCP (Model Context Protocol) to automate email management, email analysis, and personalized reply generation. Designed to save time, improve productivity, and streamline business communication.
+# AI Email Assistant (MCP) Using n8n
+
+An intelligent AI email assistant built using n8n and MCP (Model Context Protocol) to streamline email management and business communication.
+
+## Features
+- AI-powered email analysis
+- Personalized reply generation
+- MCP integration
+- Automated email workflows
+
+## Workflow Preview
+![AI Email Assistant Workflow](workflow.png)
+
+## Tools Used
+- n8n
+- AI Agent
+- MCP Server
+- Gmail
+
+## Author
+Zakria Khan
