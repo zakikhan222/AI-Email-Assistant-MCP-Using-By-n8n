@@ -1,0 +1,122 @@
+{
+  "name": "AI Email Assistant Chat",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "7d902c33-43d6-4705-a550-5cd63fbd595a",
+      "name": "When chat message received",
+      "YOUR_WEBHOOK_ID": "YOUR_WEBHOOK_ID"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "341a8bf7-276b-4869-acb6-c2adc6727372",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-safeguard-20b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        96,
+        208
+      ],
+      "id": "852f4619-7378-407b-8c1c-0dbcf6fcf513",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "ao2I1zC26nQCnc7J",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "YOUR_MCP_URL": "YOUR_MCP_URL",
+        "authentication": "bearerAuth",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        208
+      ],
+      "id": "78c3429d-ee16-4b56-aabb-c0eafe9b46ee",
+      "name": "MCP Client",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "ZhkLseVtRuUj7hqL",
+          "name": "Bearer Auth account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP Client": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "469da108-c5b1-42cd-af43-0af87ebc84d8",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a226036dc32aabe64b13f32f0c4574aab36d54a3a37e5cdecba77de1ae30e3bb"
+  },
+  "nodeGroups": [],
+  "id": "S07CoELtRxCGBSwW",
+  "tags": []
+}
